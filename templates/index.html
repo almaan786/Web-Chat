@@ -17,6 +17,19 @@
 
     <p id="connection-status">Connecting...</p>
 
+    <div>
+
+        <input
+            type="text"
+            id="message-input"
+            placeholder="Type your message..."
+        >
+
+        <button id="send-button">
+            Send
+        </button>
+    </div>
+
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 
     <script>
@@ -31,8 +44,24 @@
         socket.on("disconnect", function () {
             status.textContent = "Disconnected from server.";
         });
+
+        const messageInput = document.getElementById("message-input");
+
+        const sendButton = document.getElementById("send-button");
+
+
+        sendButton.addEventListener("click", function () {
+
+            const message = messageInput.value;
+
+            socket.emit("send_message", message);
+
+            messageInput.value = "";
+
+        });
+
     </script>
 
 </body>
-
+ 
 </html>

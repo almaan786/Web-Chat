@@ -22,5 +22,10 @@ def handle_disconnect():
     print("A browser disconnected!")
 
 
+@socketio.on("send_message")
+def handle_message(message):
+    print("Received message:", message)
+
+
 if __name__ == "__main__":
     socketio.run(app, debug=True)
