@@ -17,6 +17,11 @@
 
     <p id="connection-status">Connecting...</p>
 
+    <div id="chat-messages">
+
+    </div>
+
+
     <div>
 
         <input
@@ -28,27 +33,41 @@
         <button id="send-button">
             Send
         </button>
+
     </div>
+
 
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 
     <script>
+
         const socket = io();
 
+
         const status = document.getElementById("connection-status");
-
-        socket.on("connect", function () {
-            status.textContent = "Connected to server!";
-        });
-
-        socket.on("disconnect", function () {
-            status.textContent = "Disconnected from server.";
-        });
 
         const messageInput = document.getElementById("message-input");
 
         const sendButton = document.getElementById("send-button");
 
+
+        // Connection events
+
+        socket.on("connect", function () {
+
+            status.textContent = "Connected to server!";
+
+        });
+
+
+        socket.on("disconnect", function () {
+
+            status.textContent = "Disconnected from server.";
+
+        });
+
+
+        // Sending messages to the server
 
         sendButton.addEventListener("click", function () {
 
@@ -60,8 +79,21 @@
 
         });
 
+
+        // Receiving messages from the server
+
+        socket.on("receive_message", function (message) {
+
+            const messageElement = document.createElement("p");
+
+            messageElement.textContent = message;
+    
+            document.getElementById("chat-messages").appendChild(messageElement);
+
+        });
+
     </script>
 
 </body>
- 
+
 </html>
